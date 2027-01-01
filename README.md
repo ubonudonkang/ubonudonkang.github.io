@@ -197,6 +197,18 @@ BA Bridge enrolments and the 1:1 session are paid through Squad by GTCO (card, b
 - **Earlier Selar payments:** the November cohort was paid through Selar. A buyer returning with `?payment=selar` still sees their reference, and the Apps Script keeps its Selar handler and columns for those sales. Nothing new is sold through Selar for BA Bridge or the 1:1 session. The "Apply Like You Mean It" ebook on the Resources page still links to its own Selar listing.
 - **BA Training sheet:** `scripts/site_forms.gs` targets [this spreadsheet](https://docs.google.com/spreadsheets/d/1y5frsyZV52ciQ9AXP2_GKhnnCtXb5SrnfwBWV-4U2Sk/edit?gid=0#gid=0), tab `gid=0`, for enrolments and manual payment reconciliation; the waitlist and contact forms write to their own tabs in the same workbook. The script adds the Selar, confirmation and email-status columns after the original 26 headers.
 
+## Certificate check
+
+GitHub Pages gets a free certificate for the custom domain and renews it by itself, but only while the domain's DNS points straight at GitHub. Behind Cloudflare's proxy (orange cloud) it cannot renew: the certificate that ran out on 29 December 2026 took the site down with Cloudflare error 526.
+
+`.github/workflows/certificate-check.yml` runs `scripts/check_certificates.sh` every morning for ubonudonkang.com, www and practevahq.com. It fails, and GitHub emails you, when a certificate is invalid or has under 14 days left. GitHub switches scheduled workflows off after 60 days without a commit to the repository and emails first; turn it back on under *Actions*.
+
+**If it fails:**
+
+1. Cloudflare, DNS: set `ubonudonkang.com` and `www` to **DNS only** (grey cloud). The apex has four `A` records (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`); `www` is a `CNAME` to `ubonudonkang.github.io`.
+2. GitHub, Settings, Pages: remove the custom domain, save, add it again, wait for the certificate, then tick **Enforce HTTPS**.
+3. Cloudflare, SSL/TLS: keep the mode on **Full (strict)**. Leave the cloud grey.
+
 ## SEO and caching
 
 - **Every page's `<head>`** has its own title, description, canonical URL, link-preview tags (Open Graph and Twitter) and structured data, between `<!--seo-->` and `<!--/seo-->`. Keep titles under 60 characters and descriptions between 110 and 160.
